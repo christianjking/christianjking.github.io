@@ -5,7 +5,7 @@ window.SITE = {
   role: "Civil Engineering Student",
   tagline: "Design for the people. Build to last.",
   location: "Mississauga, Ontario",
-  photo: "_DSC2336.JPG", // profile photo shown on the home page, e.g. "images/profile.jpg" (square works best)
+  photo: "pfp.JPG", // profile photo shown on the home page, e.g. "images/profile.jpg" (square works best)
   photoPosition: "50% 25%", // which part of the photo shows in the circle: "horizontal vertical" (lower 2nd number shows more of the top)
   email: "christian.king@mail.utoronto.ca",
   resume: "CHRISTIAN_KING_Resume.pdf", // e.g. "resume.pdf" (put the file in this folder). Leave "" to hide.
@@ -19,7 +19,7 @@ window.SITE = {
   theme: {
     accent: "#00195E",      // main accent color (links, buttons, highlights)
     glow: "#263DBD",        // second color for the "animated" background
-    headingFont: "PT Serif",
+    headingFont: "Encode Sans Expanded",
     bodyFont: "PT Sans"
   },
 
@@ -41,15 +41,14 @@ window.SITE = {
   introLead: "I aim to bridge my engineering skills with my desire to serve the community.", // large statement at the top of the Introduction
 
   about: [ // "Who I Am"
-    "Currently enrolled in the Civil Engineering Program + PEY co-op at the University of Toronto with an interest in structural analysis and sustainable materials. I enjoy trying new things, learning new skills, and working alongside others. In my experience, I have given back to the community through fundraisers, coaching, and teaching; helping others is something I strongly value. I aspire to bridge my engineering skills and my desire to serve the community.",
-    "Overall, I am a committed and passionate engineering undergraduate eager to make my mark on the world for the better."
+    "Currently enrolled in the Civil Engineering Program + PEY co-op at the University of Toronto with an interest in structural analysis and sustainable materials. I enjoy trying new things, learning new skills, and working alongside others. In my experience, I have given back to the community through fundraisers, coaching, and teaching; helping others is something I strongly value. I aspire to bridge my engineering skills and my desire to serve the community. Overall, I am a committed and passionate engineering undergraduate eager to make my mark on the world for the better."
   ],
 
   // Global introduction, part 2: the theme and how the entries fit together (the syllabus asks for this).
   // Replace these prompts with your own writing. Use [] to hide the section.
-  themeTitle: "How the Portfolio Fits Together",
+  themeTitle: "My Engineering Principle",
   themeText: [
-    "[Paragraph 1: what theme connects your entries? For example a type of work, a skill or a value.]",
+    "'Design for the people. Build to last.' I believe this encompasses what a good engineer is at its core. We engineers are ultimately servants to the public; through every step of a design, we must keep the welfare of the public in mind. Matters of accessibility, safety, inclusivity, and affordability must be considered to ensure as many users can benefit. The construction is just as important. Maximizing lifespan and assessment of environmental factors can allow us to build long-lasting structures and systems, but also maintain a clean Earth.",
     "[Paragraph 2: in a sentence or two each, how do your entries support that theme and show different civil engineering skills?]"
   ],
 
