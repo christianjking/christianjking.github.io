@@ -16,8 +16,8 @@
 <div class="entry-body">
 
 <h2>Introduction</h2>
-<p>This entry is the final design project for CIV312 Steel and Timber Design at the University of Toronto, completed in a group of four between November and December 2026. We acted as the structural engineers for a two-storey steel office building in Québec City with an open event space and a rooftop patio, designing to the National Building Code of Canada 2020 (NBCC) and CSA S16-24.</p>
-<p>I designed the truss, selected the members of the gravity frame, drew the brace-to-gusset connection in AutoCAD, and created and managed the ETABS model. I also reviewed my teammates’ work and joined our twice-weekly meetings. [Add what each teammate designed.] Our aim was a structure that is stable and economical: for each member, the section that carries the governing load combination with high utilization, but safely below 1.0. This entry shows structural analysis, code-based member and connection design, and the coordination needed to deliver a design as a team.</p>
+<p>The final design project for CIV312 Steel and Timber Design course at the University of Toronto, completed in a group of four between November and December 2026. We acted as the structural engineers for a two-storey steel office building in Québec City with an open event space and a rooftop patio, designing to the National Building Code of Canada 2020 (NBCC) and CSA S16-24.</p>
+<p>I designed the truss, selected the members of the gravity frame, drew the brace-to-gusset connection in AutoCAD, and created and managed the ETABS model. Moreover, I also reviewed my teammates’ work and coordinated our team's twice-weekly meetings. Our aim was a structure that is stable and economical: for each member, the section that carries the governing load combination with high utilization, but safely below 1.0. This entry shows structural analysis, code-based member and connection design, and the coordination needed to deliver a design as a team.</p>
 <p>Section 1 describes the building and its loads, section 2 explains our design process and lets you explore the sections we chose for each frame, section 3 shows the brace connection I detailed, and section 4 reflects on the project. It shows how I move from code requirements to calculations, a model and a drawing.</p>
 <figure data-photo="images/quebec-city/etabs-3d.png" data-alt="3D ETABS model of the two-storey office building">
   <figcaption><strong>Figure 1.</strong> ETABS model of the building.</figcaption>
@@ -27,10 +27,10 @@
 <p>The building is a two-storey office with an open event and exhibition space and a rooftop patio in a one-storey south wing, and 60 kN of mechanical equipment on the south roof. It measures 30 m by 24 m in plan (4 bays of 7.5 m and 3 bays of 8 m), with storeys 4 m and 3.5 m high. The structure had to carry dead, live, snow and wind loads and was designed in CSA G40.21 350W steel.</p>
 
 <h2>2.0 Design Process</h2>
-<p>We worked in five steps. First, we calculated the applied loads and tributary areas, deciding which loads act where under each load combination, including live load reduction factors (LLRF). Second, we built an Excel spreadsheet that gives the axial force, shear and bending moment in a member for any combination, and we checked it against hand calculations. It showed which combination governed each member. Third, I built a model of the full structure in ETABS with the same loads and combinations to confirm the spreadsheet results. Fourth, we selected the section for each member to make the best use of its capacity. Finally, we designed the beam-to-column, column base plate and brace-to-gusset connections: with the calculated loads we ran the required checks, then made an AutoCAD drawing.</p>
+<p>We worked in five steps. First, we calculated the applied loads and tributary areas, deciding which loads act where under each load combination, including live load reduction factors (LLRF). Second, we built an Excel spreadsheet that gives the axial force, shear and bending moment in a member for any combination. It showed which load combination governed a given member. Third, I built a model of the full structure in ETABS with the same loads and combinations to confirm the Excel results. Fourth, we selected the section for each member to make the best use of its capacity. Finally, we designed the beam-to-column, column base plate and brace-to-gusset connections: with the calculated loads we ran the required checks, then made an AutoCAD drawing.</p>
 <div class="widget" id="members"></div>
-<p>The explorer shows each member’s final section, the load combination that governed it and its utilization (factored force divided by resistance). The braces, the moment-frame members and the gravity girders are used most heavily, while columns D-5 and A-5/C-5 sit below 0.5. [Explain why those columns are well below 0.5.]</p>
-<p>The truss (Figure 2) uses 2L64×64×6.4 double-angle chords and 2L64×64×4.8 webs at a depth of 1000 mm. [Explain why you chose this configuration and these panel lengths.]</p>
+<p>The explorer shows each member’s final section, the load combination that governed it and its utilization (factored force divided by resistance). The braces, the moment-frame members and the gravity girders are used most heavily, while columns D-5 and A-5/C-5 sit below 0.5. </p>
+<p>The truss (Figure 2) uses 2L64×64×6.4 double-angle chords and 2L64×64×4.8 webs at a depth of 1000 mm. Considering the function of the truss, withstand two different load scenarios of the patio and the mechanical box. I opted for a truss with numerous members whose joints directly support the dead loads of the mechanical box. I came to a variation of a pratt truss. </p>
 <figure data-photo="images/quebec-city/truss.png" data-alt="ETABS truss with double-angle chords and webs">
   <figcaption><strong>Figure 2.</strong> Truss in ETABS: 2L64×64×6.4 chords, 2L64×64×4.8 webs, 1000 mm deep.</figcaption>
 </figure>
@@ -50,7 +50,7 @@
 </dl>
 
 <h2>4.0 Reflection</h2>
-<p>This project taught me how to use ETABS and gave me a feel for the whole design process. The hardest part was working through every load combination and consideration, such as wind direction, live load reduction and the choice of truss, including its size and number of members. I enjoyed the modelling most.</p>
+<p> Ultimately, this project opened my eyes to what the design process feels like. It taught me how to use ETABS, how to optimize member selection, and showed me how my AutoCAD skills can apply. I found what was most challenging was working through every load combination and consideration, such as wind direction, live load reduction and the choice of truss, including its dimensions and number of members.</p>
 
 </div>
 </article></main>
