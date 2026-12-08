@@ -11,7 +11,7 @@ window.SITE = {
   resume: "CHRISTIAN_KING_Resume.pdf", // e.g. "resume.pdf" (put the file in this folder). Leave "" to hide.
   resumeStyle: "pdf", // "pdf" = Resume page shows your PDF with a download button; "page" = builds the resume as a web page from the data below
   links: [
-    { label: "GitHub", url: "https://christianjking.github.io/-christianjking.github.io/" },
+    { label: "GitHub", url: "https://christianjking.github.io/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/christian-king-28j/" }
   ],
 
