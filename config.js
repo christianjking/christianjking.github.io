@@ -64,12 +64,12 @@ window.SITE = {
       year: "2026",
       role: "Design Lead",
       course: "",                        // course code and name, if it came from a course
-      team: "Team of 24",                 // group work attribution
+      team: "24",                 // group work attribution
       logo: "images/logos/eia.png",       // organization logo shown at the top of the project page
       logoAlt: "Engineers in Action logo",
       status: "Complete",
       blurb: "Design lead on a 65.5 m suspended footbridge serving more than 200 people.", // one line in the menu: say what it is and how it fits your theme
-      stack: ["AutoCAD", "Excel", "Concrete"],
+      stack: ["AutoCAD", "Excel", "Auto Level", "Concrete"],
       metrics: [{ label: "Span", value: "65.5 m" }, { label: "Population serviced", value: "200+ people" }],
       image: "eia.JPG",                  // thumbnail in the menu and cover photo on the project page
       imageCaption: "Construction break along the bridge",                  // optional caption under the cover photo
@@ -79,10 +79,10 @@ window.SITE = {
     {
       slug: "quebec-city-office",
       title: "Quebec City Office Building Design",
-      type: "Project", year: "2026", role: "Structural Designer", course: "Steel & Timber", team: "", status: "Complete",
+      type: "Project", year: "2026", role: "Structural Designer", course: "Steel & Timber", team: "4", status: "Complete",
       logo: "images/logos/uoft.png", logoAlt: "University of Toronto logo",
       blurb: "Structural design of an office building in Quebec City, modelled in ETABS.",
-      stack: ["ETABS", "AutoCAD", "Excel"], metrics: [],
+      stack: ["ETABS", "AutoCAD", "Excel"], metrics: [{ label: "Max Utilization Ratio", value: "96%" }],
       image: "images/quebec-city/ETABS_Model.png", imageCaption: "3D view of Office Structure in ETABS", shows: [], links: []
     },
     {
