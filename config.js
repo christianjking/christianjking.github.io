@@ -69,8 +69,8 @@ window.SITE = {
       blurb: "Design lead on a 65.5 m suspended footbridge serving more than 200 people.", // one line in the menu: say what it is and how it fits your theme
       stack: ["AutoCAD", "Excel", "Concrete"],
       metrics: [{ label: "Span", value: "65.5 m" }, { label: "Population serviced", value: "200+ people" }],
-      image: "eia.jpg",                  // thumbnail in the menu and cover photo on the project page
-      imageCaption: "",                  // optional caption under the cover photo
+      image: "eia.JPG",                  // thumbnail in the menu and cover photo on the project page
+      imageCaption: "Construction break along the bridge",                  // optional caption under the cover photo
       shows: [],                         // optional bullets: "What this entry shows"
       links: []
     },
