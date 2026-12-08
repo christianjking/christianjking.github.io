@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-project="quebec-city-office">
+<a class="back" href="../index.html#projects">← All projects</a>
+<main class="pp"><article class="entry">
+<!--
+  DRAFT written with AI assistance from your own notes. Rewrite it in your own words, and acknowledge any GenAI use as the CIV382 syllabus describes.
+  Text in [square brackets] is a gap for you to fill. Add photos by changing data-photo (paths are relative to the main folder).
+-->
+<div class="entry-body">
+
+<h2>Introduction</h2>
+<p>This entry is the final design project for CIV312 Steel and Timber Design at the University of Toronto, completed in a group of four between November and December 2026. We acted as the structural engineers for a two-storey steel office building in Québec City with an open event space and a rooftop patio, designing to the National Building Code of Canada 2020 (NBCC) and CSA S16-24.</p>
+<p>I designed the truss, selected the members of the gravity frame, drew the brace-to-gusset connection in AutoCAD, and created and managed the ETABS model. I also reviewed my teammates’ work and joined our twice-weekly meetings. [Add what each teammate designed.] Our aim was a structure that is stable and economical: for each member, the section that carries the governing load combination with high utilization, but safely below 1.0. This entry shows structural analysis, code-based member and connection design, and the coordination needed to deliver a design as a team.</p>
+<p>Section 1 describes the building and its loads, section 2 explains our design process and lets you explore the sections we chose for each frame, section 3 shows the brace connection I detailed, and section 4 reflects on the project. It shows how I move from code requirements to calculations, a model and a drawing.</p>
+<figure data-photo="images/quebec-city/etabs-3d.png" data-alt="3D ETABS model of the two-storey office building">
+  <figcaption><strong>Figure 1.</strong> ETABS model of the building.</figcaption>
+</figure>
+
+<h2>1.0 The Problem</h2>
+<p>The building is a two-storey office with an open event and exhibition space and a rooftop patio in a one-storey south wing, and 60 kN of mechanical equipment on the south roof. It measures 30 m by 24 m in plan (4 bays of 7.5 m and 3 bays of 8 m), with storeys 4 m and 3.5 m high. The structure had to carry dead, live, snow and wind loads and was designed in CSA G40.21 350W steel.</p>
+
+<h2>2.0 Design Process</h2>
+<p>We worked in five steps. First, we calculated the applied loads and tributary areas, deciding which loads act where under each load combination, including live load reduction factors (LLRF). Second, we built an Excel spreadsheet that gives the axial force, shear and bending moment in a member for any combination, and we checked it against hand calculations. It showed which combination governed each member. Third, I built a model of the full structure in ETABS with the same loads and combinations to confirm the spreadsheet results. Fourth, we selected the section for each member to make the best use of its capacity. Finally, we designed the beam-to-column, column base plate and brace-to-gusset connections: with the calculated loads we ran the required checks, then made an AutoCAD drawing.</p>
+<div class="widget" id="members"></div>
+<p>The explorer shows each member’s final section, the load combination that governed it and its utilization (factored force divided by resistance). The braces, the moment-frame members and the gravity girders are used most heavily, while columns D-5 and A-5/C-5 sit below 0.5. [Explain why those columns are well below 0.5.]</p>
+<p>The truss (Figure 2) uses 2L64×64×6.4 double-angle chords and 2L64×64×4.8 webs at a depth of 1000 mm. [Explain why you chose this configuration and these panel lengths.]</p>
+<figure data-photo="images/quebec-city/truss.png" data-alt="ETABS truss with double-angle chords and webs">
+  <figcaption><strong>Figure 2.</strong> Truss in ETABS: 2L64×64×6.4 chords, 2L64×64×4.8 webs, 1000 mm deep.</figcaption>
+</figure>
+
+<h2>3.0 Connection Design: Brace to Gusset</h2>
+<p>I detailed the brace-to-gusset connection for the first-storey brace carrying the maximum tension, Tf = 442.4 kN. Eight M20 A325M bolts connect the brace through two 8 mm splice plates to an 8 mm gusset plate, which is welded to the beam and column with 6 mm fillet welds. We checked bolt shear and bearing, gross and net section, block shear, tear-out and the welds. Block shear in the brace web governs, with a resistance of 548.5 kN and a utilization of 0.81. Figure 3 is the AutoCAD drawing.</p>
+<figure data-photo="images/quebec-city/gusset-drawing.png" data-alt="AutoCAD drawing of the brace-to-gusset connection">
+  <figcaption><strong>Figure 3.</strong> Brace-to-gusset connection (AutoCAD).</figcaption>
+</figure>
+
+<dl class="tb">
+<div><dt>Design brace force</dt><dd>Tf = 442.4 kN</dd></div>
+<div><dt>Bolts</dt><dd>8 × M20 A325M</dd></div>
+<div><dt>Plates</dt><dd>2 splice PL 8 × 170 × 320; gusset PL 8</dd></div>
+<div><dt>Welds</dt><dd>6 mm fillet, E49XX</dd></div>
+<div><dt>Governing limit state</dt><dd>Block shear, brace web: Tr = 548.5 kN, U = 0.81</dd></div>
+</dl>
+
+<h2>4.0 Reflection</h2>
+<p>This project taught me how to use ETABS and gave me a feel for the whole design process. The hardest part was working through every load combination and consideration, such as wind direction, live load reduction and the choice of truss, including its size and number of members. I enjoyed the modelling most.</p>
+
+</div>
+</article></main>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+<script>UI.entry();</script>
+<script>
+(function(){
+const {h,A}=UI,root=document.getElementById("members");
+const D=[
+["CBF, line 5","images/quebec-city/cbf-line5.png",[
+["Column D-5","W150\u00d730","1.25D+1.5S","Pf 173.5 kN",.36],
+["Columns A-5 & C-5","W310\u00d767","1.25D+1.5S+1.0L","Pf 481.8 kN",.33],
+["Column B-5","W200\u00d752","1.25D+1.4W (S\u2192N)+0.5S","Pf 576.2 kN",.48],
+["Girder","W360\u00d764","1.25D+1.5S","Vf 116.0 kN, Mf 307.2 kN\u00b7m",.87],
+["1st-floor braces","W250\u00d767","0.9D+1.4W (N\u2192S)","Pf 423.1 kN",.92],
+["Roof braces","W200\u00d746","0.9D+1.4W (N\u2192S)+0.5S","Pf 236.4 kN",.71]]],
+["MRF, line C","images/quebec-city/mrf-lineC.png",[
+["Columns","W310\u00d767","1.25D+1.4W (E\u2192W)+0.5S","Pf 460.0 kN, Vf 110.7 kN, Mf 242.0 kN\u00b7m",.95],
+["Beams","W410\u00d754","1.25D+1.5L+0.4W (W\u2192E)","Pf 25.7 kN, Vf 176.9 kN, Mf 300.7 kN\u00b7m",.95]]],
+["Gravity frame, line 2","images/quebec-city/gravity-line2.png",[
+["Column D-2","W150\u00d730","1.25D+1.5L+1.0S","Pf 352.9 kN",.74],
+["Columns A-2 & C-2","W310\u00d767","1.25D+1.5L+1.0S","Pf 915.8 kN",.62],
+["Column B-2","W200\u00d752","1.25D+1.5S+1.0L","Pf 1130 kN",.93],
+["Girders","W530\u00d782","1.25D+1.5S+1.0L","Vf 229.8 kN, Mf 610.0 kN\u00b7m",.95],
+["Truss chords","2L64\u00d764\u00d76.4","1.25D+1.5L","Pf 239.6 kN",.72],
+["Truss webs","2L64\u00d764\u00d74.8","1.25D+1.5L","Pf 165.9 kN",.65]]]];
+const tabs=h("div",{class:"tabs",role:"tablist"}),out=h("div");
+function show(i){[...tabs.children].forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));
+ const [n,img,rows]=D[i];
+ out.replaceChildren(h("img",{src:A(img),alt:"ETABS elevation of the "+n}),
+  h("div",{class:"scroll"},h("table",{class:"mt"},
+   h("thead",{},h("tr",{},["Member","Section","Governing load combination","Factored force","Utilization"].map(t=>h("th",{},t)))),
+   h("tbody",{},rows.map(r=>h("tr",{},h("td",{},r[0]),h("td",{},r[1]),h("td",{},r[2]),h("td",{},r[3]),
+    h("td",{},h("span",{class:"bar"+(r[4]>.9?" hi":"")},h("i",{style:"width:"+r[4]*100+"%"})),h("b",{},r[4].toFixed(2)))))))))}
+D.forEach((d,i)=>{const b=h("button",{type:"button",role:"tab"},d[0]);b.addEventListener("click",()=>show(i));tabs.append(b)});
+root.append(tabs,out,h("p",{class:"note"},"Utilization is factored force divided by resistance. Closer to 1.0 means the section is used more fully; above 1.0 it would fail."));
+show(0);
+})();
+</script>
+</body>
+</html>

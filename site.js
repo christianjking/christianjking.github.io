@@ -72,9 +72,10 @@ function entry(){
   const p=P[i];
   document.title=p.title+" \u2013 "+(S.name||"Portfolio");
   const facts=[["Role",p.role],["Course",p.course],["Team",p.team],["Year",p.year],["Status",p.status],...(p.metrics||[]).map(m=>[m.label,m.value]),["Tools",(p.stack||[]).join(", ")]].filter(f=>f[1]);
-  art.prepend(h("p",{class:"meta"},"Entry "+String(i+1).padStart(2,"0")+(p.type?", "+p.type.toLowerCase():"")),h("h1",{},p.title),
+  art.prepend(...[p.logo?h("img",{class:"org-logo",src:A(p.logo),alt:p.logoAlt||""}):null,
+    h("p",{class:"meta"},"Entry "+String(i+1).padStart(2,"0")+(p.type?", "+p.type.toLowerCase():"")),h("h1",{},p.title),
     facts.length?h("dl",{class:"tb"},facts.map(([k,v])=>h("div",{},h("dt",{},k),h("dd",{},v)))):null,
-    p.image?h("figure",{class:"cover"},h("img",{src:A(p.image),alt:p.title}),p.imageCaption?h("figcaption",{},p.imageCaption):null):null);
+    p.image?h("figure",{class:"cover"},h("img",{src:A(p.image),alt:p.title}),p.imageCaption?h("figcaption",{},p.imageCaption):null):null].filter(Boolean));
   const foot=[];
   if((p.shows||[]).length)foot.push(h("h4",{},"What this entry shows"),h("ul",{},p.shows.map(x=>h("li",{},x))));
   if((p.links||[]).length)foot.push(list(p.links,"plinks"));

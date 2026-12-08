@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-project="aguas-calientes">
+<a class="back" href="../index.html#projects">← All projects</a>
+<main class="pp"><article class="entry">
+<!--
+  DRAFT written with AI assistance from your own notes. Rewrite it in your own words, and acknowledge any GenAI use as the CIV382 syllabus describes.
+  Text in [square brackets] is a gap for you to fill. Add photos by changing data-photo (paths are relative to the main folder).
+-->
+<div class="entry-body">
+
+<h2>Introduction</h2>
+<p>Through Engineers In Action (EIA), I served as an on-site design lead on a team of 24 that built a 65.5 m suspended footbridge in Aguas Calientes, Peru, northwest of the Peru–Bolivia border. It is not the town of the same name near Machu Picchu. Preparation and design ran from October 2025 to March 2026, and construction ran from April to June 2026. The bridge gives more than 200 people a safe connection to education, work and healthcare in the main town.</p>
+<p>My job was to make sure that what we built matched what we designed, and to say so honestly when it did not. I measured and red-lined as-built dimensions, checked tolerances and field changes, verified safety, and reported back to the head engineer. I also produced the excavation drawings in AutoCAD and worked alongside the villagers on construction. This entry shows technical judgment in the field, clear reporting to a lead engineer, and the principle behind my portfolio: design for the people, and build to last.</p>
+<p>Section 1 explains who the bridge serves, section 2 describes the design, section 3 follows one as-built problem from measurement to decision, and section 4 reflects on what the project taught me. The sag explorer in section 2 shows why setting the cable sag correctly matters. Compared with my course entries, this one shows the same design thinking where the work had to meet the ground.</p>
+
+<figure data-photo="images/aguas-calientes/celebration-arch.jpg" data-alt="Villagers and the team at the bridge opening">
+  <figcaption><strong>Photo 1.</strong> Villagers and team members at the bridge opening.</figcaption>
+</figure>
+
+<h2>1.0 The Community and the Need</h2>
+<p>Many of the people the bridge serves live across the river from the main town, where the school, workplaces and health services are. Crossing meant stepping into frigid water over sharp rocks, or hopping across unstable rocks that were frozen over in the morning. I watched several of my teammates fall in. In the rainy season the river becomes impassable. A child named Elvis had to cross the river just to attend school.</p>
+
+<h2>2.0 The Design</h2>
+<p>The bridge is a 65.5 m suspended footbridge carried by two handrail cables and two walkway cables (1.25 in), with type A5 anchors and an abutment on each bank (2G-80A on the left, 1G-80A on the right). Figure 1 shows the elevation and plan. The design sag is 2.98 m (4.55 % of the span) and the hoisting sag is 2.53 m. Survey information was provided by Alex Van Hout on 04/08/2025. [Add who produced this drawing.]</p>
+<p>Sag matters because it sets how hard the cables work. For a cable under uniform load, horizontal tension is proportional to 1/sag, so a shallower sag means more tension. The explorer below lets you change the sag and see the effect.</p>
+<figure data-photo="images/aguas-calientes/elevation-plan.png" data-alt="Bridge elevation and plan drawing">
+  <figcaption><strong>Figure 1.</strong> Bridge elevation and plan, 1:10 (dimensions in cm).</figcaption>
+</figure>
+
+<div class="widget" id="sag"></div>
+
+<h2>3.0 My Role On Site</h2>
+<p>Each day I measured and red-lined as-built dimensions, checked tolerances and changes against the design, and verified safety. I reported what I found at the evening team meetings and ran calculations when something was out of tolerance.</p>
+<p>One example shows how this worked. At the right abutment, large rocks below the surface limited how deep we could excavate, so the height measured with the auto level came out roughly 20 cm greater than designed. The foundations were also about 5 % larger than the design sizes. Both changes affect the cable geometry, so we calculated the new cable angles and re-ran the factors of safety (FOS) in our design spreadsheet. [Add the before and after FOS values.] Everything stayed above the required values, and some factors of safety even increased with the as-built measurements, so construction could continue.</p>
+<p>I also prepared the excavation drawings in AutoCAD (Figure 2), which show the first and second excavation stages at both abutments.</p>
+<figure data-photo="images/aguas-calientes/excavation.png" data-alt="Excavation drawings for both abutments">
+  <figcaption><strong>Figure 2.</strong> Excavation drawings for the left and right abutments (AutoCAD, dimensions in cm).</figcaption>
+</figure>
+
+<p>Beyond the design checks, I helped build the bridge: lifting rocks, mixing concrete, excavating soil for the foundations and setting the sag. Before travelling, I completed EIA’s bridge design courses and worked with the team to make sure all travel documents were ready.</p>
+
+<h2>4.0 Reflection</h2>
+<p>I would do this again without hesitation. I learned about the community and its way of life, worked beside the villagers, and played soccer with the children. These are real people, and they deserve safe access to healthcare and education. Learning about Elvis, and how the bridge would help him, showed me the scale of the world beyond Canada, let alone my hometown. Pushing the boundaries of design is one thing; seeing your work make a difference, and the smiles it brings, is something else.</p>
+<div class="photo-row">
+<figure data-photo="images/aguas-calientes/community-ball.jpg" data-alt="Team member and a local student on the bridge approach">
+  <figcaption><strong>Photo 2.</strong> Elvis and me at the bridge entrance.</figcaption>
+</figure>
+<figure data-photo="images/aguas-calientes/celebration-confetti.jpg" data-alt="Celebration with villagers and the team">
+  <figcaption><strong>Photo 3.</strong> Celebrating the bridge’s completion with the community.</figcaption>
+</figure>
+</div>
+
+</div>
+</article></main>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+<script>UI.entry();</script>
+<script>
+(function(){
+const L=65.5,FD=2.98,X0=40,W=620,Y0=50,K=45,r=document.getElementById("sag");
+r.innerHTML='<label>Sag <input id="sagr" type="range" min="2" max="3.6" step="0.01" value="2.98" aria-label="Cable sag in metres"></label> '
++'<button type="button" data-v="2.53">Hoisting sag 2.53 m</button> <button type="button" data-v="2.98">Design sag 2.98 m</button>'
++'<svg viewBox="0 0 700 270" role="img" aria-label="Cable profile for the selected sag"><line x1="40" y1="50" x2="660" y2="50" stroke="currentColor" stroke-dasharray="6 5" opacity=".45"/>'
++'<rect x="30" y="38" width="12" height="24" fill="currentColor"/><rect x="658" y="38" width="12" height="24" fill="currentColor"/>'
++'<path id="sagp" fill="none" stroke="var(--accent)" stroke-width="3.5"/><text x="350" y="30" text-anchor="middle" fill="currentColor" font-size="15">Span 65.5 m (level-support approximation)</text></svg>'
++'<dl class="tb" id="sagd"></dl>'
++'<p class="note">For a cable under uniform load, horizontal tension is wL\u00b2/8f, so it varies with 1/sag: a shallower sag means a more heavily tensioned cable. The real supports sit at slightly different elevations, so this is a simplified view.</p>';
+const inp=r.querySelector("#sagr");
+function up(){const f=+inp.value,p=[];for(let i=0;i<=50;i++){const t=i/50;p.push((i?"L":"M")+(X0+W*t).toFixed(1)+" "+(Y0+K*f*4*t*(1-t)).toFixed(1))}
+ r.querySelector("#sagp").setAttribute("d",p.join(" "));
+ const rows=[["Sag",f.toFixed(2)+" m"],["Sag / span",(100*f/L).toFixed(2)+" %"],["Horizontal tension vs design",(100*FD/f).toFixed(0)+" %"],["Angle at supports",(Math.atan(4*f/L)*180/Math.PI).toFixed(1)+"\u00b0"]];
+ r.querySelector("#sagd").innerHTML=rows.map(x=>"<div><dt>"+x[0]+"</dt><dd>"+x[1]+"</dd></div>").join("")}
+inp.addEventListener("input",up);
+r.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{inp.value=b.dataset.v;up()}));up();
+})();
+</script>
+</body>
+</html>

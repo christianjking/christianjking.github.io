@@ -64,7 +64,9 @@ window.SITE = {
       year: "2026",
       role: "Design Lead",
       course: "",                        // course code and name, if it came from a course
-      team: "Engineers In Action",                          // group work: e.g. "Group of 4: I designed the deck" (required attribution)
+      team: "Team of 24",                 // group work attribution
+      logo: "images/logos/eia.png",       // organization logo shown at the top of the project page
+      logoAlt: "Engineers in Action logo",
       status: "Complete",
       blurb: "Design lead on a 65.5 m suspended footbridge serving more than 200 people.", // one line in the menu: say what it is and how it fits your theme
       stack: ["AutoCAD", "Excel", "Concrete"],
@@ -78,6 +80,7 @@ window.SITE = {
       slug: "quebec-city-office",
       title: "Quebec City Office Building Design",
       type: "Project", year: "2026", role: "Structural Designer", course: "Steel & Timber", team: "", status: "Complete",
+      logo: "images/logos/uoft.png", logoAlt: "University of Toronto logo",
       blurb: "Structural design of an office building in Quebec City, modelled in ETABS.",
       stack: ["ETABS", "AutoCAD", "Excel"], metrics: [],
       image: "ETABS_Model.png", imageCaption: "3D view of Office Structure in ETABS", shows: [], links: []
