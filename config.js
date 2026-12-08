@@ -48,8 +48,8 @@ window.SITE = {
   // Replace these prompts with your own writing. Use [] to hide the section.
   themeTitle: "My Engineering Principle",
   themeText: [
-    "'Design for the people. Build to last.' I believe this encompasses what a good engineer is at its core. We engineers are ultimately servants to the public; through every step of a design, we must keep the welfare of the public in mind. Matters of accessibility, safety, inclusivity, and affordability must be considered to ensure as many users can benefit. The construction is just as important. Maximizing lifespan and assessment of environmental factors can allow us to build long-lasting structures and systems, but also maintain a clean Earth.",
-    "[Paragraph 2: in a sentence or two each, how do your entries support that theme and show different civil engineering skills?]"
+    "'Design for the people. Build to last.' I believe this encompasses what a good engineer is at its core. We engineers are ultimately servants to the public; through every step of a design, we must keep the welfare of the public in mind. Matters of accessibility, safety, inclusivity, and affordability must be considered to ensure as many users can benefit. The construction is just as important. Maximizing lifespan and accounting for environmental impacts can allow us to build long-lasting structures and systems while protecting the planet.",
+    "From building suspended footbridges for underserved communities to designing safe and economical structures; projects like these are what make a fulfilling career to me. To me, a good engineer ensures a project is safe and buildable; a great engineer never loses sight of the people it serves."
   ],
 
   // CIV382 entry rules: at least 5 entries, one of them your resume; at least 2 from 3rd-year courses; at most 1 from
