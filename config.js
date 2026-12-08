@@ -80,7 +80,7 @@ window.SITE = {
       type: "Project", year: "2026", role: "Structural Designer", course: "Steel & Timber", team: "", status: "Complete",
       blurb: "Structural design of an office building in Quebec City, modelled in ETABS.",
       stack: ["ETABS", "AutoCAD", "Excel"], metrics: [],
-      image: "", imageCaption: "", shows: [], links: []
+      image: "ETABS_Model.png", imageCaption: "3D view of Office Structure in ETABS", shows: [], links: []
     },
     {
       slug: "small-tower",
