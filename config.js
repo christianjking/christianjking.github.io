@@ -83,7 +83,7 @@ window.SITE = {
       logo: "images/logos/uoft.png", logoAlt: "University of Toronto logo",
       blurb: "Structural design of an office building in Quebec City, modelled in ETABS.",
       stack: ["ETABS", "AutoCAD", "Excel"], metrics: [],
-      image: "ETABS_Model.png", imageCaption: "3D view of Office Structure in ETABS", shows: [], links: []
+      image: "images/quebec-city/ETABS_Model.png", imageCaption: "3D view of Office Structure in ETABS", shows: [], links: []
     },
     {
       slug: "small-tower",
