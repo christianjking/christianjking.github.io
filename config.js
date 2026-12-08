@@ -5,7 +5,7 @@ window.SITE = {
   role: "Civil Engineering Student",
   tagline: "Design for the people. Build to last.",
   location: "Mississauga, Ontario",
-  photo: "_DSC2336.JPG", // profile photo shown on the home page, e.g. "images/profile.jpg" (square works best)
+  photo: "pfp.JPG", // profile photo shown on the home page, e.g. "images/profile.jpg" (square works best)
   photoPosition: "50% 25%", // which part of the photo shows in the circle: "horizontal vertical" (lower 2nd number shows more of the top)
   email: "christian.king@mail.utoronto.ca",
   resume: "CHRISTIAN_KING_Resume.pdf", // e.g. "resume.pdf" (put the file in this folder). Leave "" to hide.
