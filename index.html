@@ -18,11 +18,15 @@
 const {S,E,h,link,list,calm,root,slug,menu,reveal,titles}=window.UI;
 document.querySelector("meta[name=description]").content=S.tagline||"";
 const R={
-about:()=>h("div",{class:"about"},[S.role||S.location?h("p",{class:"kicker"},[S.role,S.location].filter(Boolean).join(" · ")):null,...(S.about||[]).map(p=>h("p",{},p))]),
-projects:()=>h("div",{},h("p",{class:"lead"},S.projectsTeaser||"Selected work, with full write-ups and images."),
-  h("div",{class:"plist"},(S.projects||[]).map((p,i)=>h("a",{href:"projects.html#"+slug(p,i)},
-    h("span",{},h("strong",{},p.title),p.role?h("small",{},p.role):null),h("span",{class:"pm"},[p.year,p.status].filter(Boolean).join(" · "))))),
-  h("a",{class:"btn",href:"projects.html"},"View all projects →")),
+about:()=>h("div",{class:"intro"},S.introLead?h("p",{class:"big"},S.introLead):null,
+  h("h3",{},"Who I Am"),(S.about||[]).map(p=>h("p",{},p)),
+  (S.themeText||[]).length?[h("h3",{},S.themeTitle||"How the Portfolio Fits Together"),...S.themeText.map(p=>h("p",{},p))]:null),
+projects:()=>h("div",{class:"wlist"},(S.projects||[]).map((p,i)=>{
+  const n=h("span",{class:"n"},String(i+1).padStart(2,"0"));
+  if(p.inProgress)return h("div",{class:"wrow dim"},n,h("div",{},h("h3",{},"In progress")));
+  return h("a",{class:"wrow",href:"entries/"+slug(p,i)+".html"},n,
+    h("div",{},h("h3",{},p.title),h("div",{class:"t"},[p.type,p.year].filter(Boolean).join(" · ")),p.blurb?h("p",{},p.blurb):null),
+    p.image?h("img",{src:p.image,alt:"",loading:"lazy"}):null)})),
 experience:()=>(S.experience||[]).map(j=>h("div",{class:"job"},h("time",{},j.period),
   h("div",{},h("h3",{},`${j.role}, ${j.org}`),h("ul",{},(j.points||[]).map(x=>h("li",{},x)))))),
 skills:()=>h("div",{class:"skills"},(S.skills||[]).map(g=>h("div",{},h("h3",{},g.group),list(g.items)))),
@@ -34,8 +38,6 @@ contact:()=>h("div",{class:"contact"},
 };
 const order=(S.sections||Object.keys(R)).filter(k=>R[k]);
 const hero=document.getElementById("hero"), main=document.getElementById("main");
-
-// Home: photo, name, one-liner
 const initials=(S.name||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
 const img=S.photo?h("img",{src:S.photo,alt:(S.name||"")+" profile photo"}):null;
 if(img&&S.photoPosition)img.style.objectPosition=S.photoPosition;
@@ -44,7 +46,6 @@ order.forEach(k=>main.append(h("section",{id:k},h("h2",{},titles[k]),R[k]())));
 main.append(h("footer",{},S.footer));
 menu(order,true);
 
-// Background: "video" | "gif" | "animated" | "none"
 const type=E.background||"animated", op=E.mediaOpacity??E.videoOpacity??.45;
 const src=type==="video"?E.video:type==="gif"?E.image:"";
 let layer=null;
@@ -61,8 +62,7 @@ if(type!=="none"){
   }
 }
 if(E.intro!==false&&!calm){root.classList.add("fx-intro");[...hero.children].forEach((c,i)=>c.style.setProperty("--i",i))}
-reveal("section>h2,.job,.skills>div,.about p,.contact>*,.plist a,.btn,.lead");
-// Home fades into the sections as you scroll
+reveal("section>h2,.intro>*,.wrow,.job,.skills>div,.contact>*");
 let tick=false;
 const fade=()=>{tick=false;const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.75)));
   hero.style.opacity=1-p;if(!calm)hero.style.transform=`translateY(${-p*30}px)`;if(layer)layer.style.opacity=1-p};

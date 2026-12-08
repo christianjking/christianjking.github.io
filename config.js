@@ -1,7 +1,7 @@
 // ✏️ Edit this file to customize your whole site. No other file needs to change.
 window.SITE = {
   name: "CHRISTIAN KING",
-  // Home page shows only your name, photo and this one-liner (tagline).
+  // Home page opens with your name, photo and this one-liner (tagline).
   role: "Civil Engineering Student",
   tagline: "Design for the people. Build to last.",
   location: "Mississauga, Ontario",
@@ -9,6 +9,7 @@ window.SITE = {
   photoPosition: "50% 25%", // which part of the photo shows in the circle: "horizontal vertical" (lower 2nd number shows more of the top)
   email: "christian.king@mail.utoronto.ca",
   resume: "CHRISTIAN_KING_Resume.pdf", // e.g. "resume.pdf" (put the file in this folder). Leave "" to hide.
+  resumeStyle: "pdf", // "pdf" = Resume page shows your PDF with a download button; "page" = builds the resume as a web page from the data below
   links: [
     { label: "GitHub", url: "https://christianjking.github.io/-christianjking.github.io/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/christian-king-28j/" }
@@ -33,56 +34,75 @@ window.SITE = {
     reveal: true            // sections, cards and jobs fade in as you scroll
   },
 
-  // Reorder, remove or add sections: about, projects, experience, skills, contact
-  sections: ["about", "experience", "projects", "skills", "contact"],
+  // Sections on the home page, in order: about (Introduction), projects, experience, skills, contact.
+  // "experience" is removed for now; add it back to the list to show it again.
+  sections: ["about", "projects", "skills", "contact"],
 
-  about: [
+  introLead: "I aim to bridge my engineering skills with my desire to serve the community.", // large statement at the top of the Introduction
+
+  about: [ // "Who I Am"
     "Currently enrolled in the Civil Engineering Program + PEY co-op at the University of Toronto with an interest in structural analysis and sustainable materials. I enjoy trying new things, learning new skills, and working alongside others. In my experience, I have given back to the community through fundraisers, coaching, and teaching; helping others is something I strongly value. I aspire to bridge my engineering skills and my desire to serve the community.",
     "Overall, I am a committed and passionate engineering undergraduate eager to make my mark on the world for the better."
   ],
 
-  projectsTeaser: "A selection of my work. Open any project for the full write-up.", // short line on the home page
-  projectsIntro: "Detailed write-ups of my design and construction projects.", // intro on the Projects page
+  // Global introduction, part 2: the theme and how the entries fit together (the syllabus asks for this).
+  // Replace these prompts with your own writing. Use [] to hide the section.
+  themeTitle: "How the Portfolio Fits Together",
+  themeText: [
+    "[Paragraph 1: what theme connects your entries? For example a type of work, a skill or a value.]",
+    "[Paragraph 2: in a sentence or two each, how do your entries support that theme and show different civil engineering skills?]"
+  ],
 
-  // Each project appears on projects.html. Optional per project: slug, details (list of paragraphs), gallery (list of images), links.
+  // CIV382 entry rules: at least 5 entries, one of them your resume; at least 2 from 3rd-year courses; at most 1 from
+  // 2nd year; at most 3 from civil-relevant work experience. Group work needs an attribution (use "team" below).
+  // Each project is its own page: entries/<slug>.html (edit that file to write the entry and add photos).
+  // Here you only set the facts shown in the Projects menu and at the top of the page.
   projects: [
     {
+      slug: "aguas-calientes",           // must match the file name entries/aguas-calientes.html
       title: "Aguas Calientes Suspended Footbridge Construction",
+      type: "Project",                   // e.g. "Course project", "Work experience"
       year: "2026",
       role: "Design Lead",
+      course: "",                        // course code and name, if it came from a course
+      team: "",                          // group work: e.g. "Group of 4: I designed the deck" (required attribution)
       status: "Complete",
-      summary: "Solar-powered soil-moisture controller with a custom PCB, enclosure and low-power firmware.",
+      blurb: "Design lead on a 65.5 m suspended footbridge serving more than 200 people.", // one line in the menu: say what it is and how it fits your theme
       stack: ["AutoCAD", "Excel", "Concrete"],
-      metrics: [{ label: "Span", value: "65.5m" }, { label: "Population Serviced", value: "+200 people" }],
-      image: "eia.jpg", // large cover image at the top of the project, e.g. "images/irrigation.jpg"
-      details: [
-        "Write as many paragraphs as you like here: the problem, your role, your design approach and the result.",
-        "Each line in this list becomes its own paragraph."
-      ],
-      gallery: [ // optional extra images with captions
-        // { src: "images/footbridge-2.jpg", caption: "Deck during construction" }
-      ],
-      links: [],
-    },
-    {
-      title: "Quebec City Office Building Design",
-      year: "2026",
-      role: "Structural Designer",
-      status: "Complete",
-      summary: "Four-axis cable rig with closed-loop tension control for smooth indoor tracking shots.",
-      stack: ["ETABS", "AutoCAD", "Excel"],
-      metrics: [{ label: "Positioning error", value: "± 2 mm" }],
-    },
-    {
-      title: "Small Tower Construction",
-      year: "2026",
-      role: "Model Maker",
-      status: "Complete",
-      summary: "CFD-guided redesign of a plate heat exchanger that cut pressure drop without losing capacity.",
-      stack: ["Revit", "AutoCAD", "Excel"],
-      metrics: [{ label: "Pressure drop", value: "−18 %" }],
+      metrics: [{ label: "Span", value: "65.5 m" }, { label: "Population serviced", value: "200+ people" }],
+      image: "eia.jpg",                  // thumbnail in the menu and cover photo on the project page
+      imageCaption: "",                  // optional caption under the cover photo
+      shows: [],                         // optional bullets: "What this entry shows"
       links: []
-    }
+    },
+    {
+      slug: "quebec-city-office",
+      title: "Quebec City Office Building Design",
+      type: "Project", year: "2026", role: "Structural Designer", course: "", team: "", status: "Complete",
+      blurb: "Structural design of an office building in Quebec City, modelled in ETABS.",
+      stack: ["ETABS", "AutoCAD", "Excel"], metrics: [],
+      image: "", imageCaption: "", shows: [], links: []
+    },
+    {
+      slug: "small-tower",
+      title: "Small Tower Construction",
+      type: "Project", year: "2026", role: "Model Maker", course: "", team: "", status: "Complete",
+      blurb: "Model maker on a small tower project, using Revit, AutoCAD and Excel.",
+      stack: ["Revit", "AutoCAD", "Excel"], metrics: [],
+      image: "", imageCaption: "", shows: [], links: []
+    },
+    {
+      slug: "resume",                     // the resume entry is built automatically from education, experience, projects and skills
+      title: "Resume",
+      type: "Resume", year: "2026", role: "", course: "", team: "", status: "",
+      blurb: "Education, experience, projects and skills in one place.",
+      stack: [], metrics: [], image: "", imageCaption: "", shows: [], links: []
+    },
+    { slug: "entry-05", inProgress: true } // placeholder for your fifth entry: replace it with a real project (and add entries/<slug>.html)
+  ],
+
+  education: [
+    { school: "University of Toronto", program: "Civil Engineering + PEY Co-op", period: "" } // add dates in period, e.g. "2024 – 2029"
   ],
 
   experience: [
